@@ -146,24 +146,48 @@ const Step3DesignChoices: React.FC<Props> = ({ data, setData }) => {
             </div>
        )}
 
-      {/* Common / Premium Add-on: Live Design */}
-      <div className="border-t pt-6">
-          <h3 className="text-lg font-semibold mb-2 flex items-center">
-              <span className="mr-2">🎨</span> Live Design Experience
-          </h3>
-          <label className={`flex items-center space-x-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${data.design.addOns.liveDesignSession ? 'border-accent bg-accent/10' : 'border-gray-200 bg-white hover:border-accent/50'}`}>
-              <input type="checkbox" name="liveDesignSession" checked={data.design.addOns.liveDesignSession} onChange={handleAddOnChange} className="h-6 w-6 text-accent rounded border-gray-300 focus:ring-accent" />
-              <div className="flex-grow">
-                  <span className="font-bold text-primary">Join a Live Designer Session</span>
-                  <p className="text-sm text-gray-600">
-                      {data.serviceType === 'gift' ? 'Customize your gift wrapping and card with a designer.' : 'Connect with a professional designer to perfect your layout.'}
-                  </p>
-              </div>
-              <div className="text-right">
-                  <span className="block font-bold text-accent">+ රු. {PRICING.LIVE_DESIGN_SESSION}</span>
-              </div>
-          </label>
-      </div>
+      {/* Printing Only: Live Design Experience */}
+      {data.serviceType === 'printing' && (
+        <div className="border-t pt-6 mt-6">
+            <h3 className="text-lg font-semibold mb-2 flex items-center text-brand-blue">
+                <span className="mr-2">🎨</span> Live Design Experience
+            </h3>
+            <label className={`flex items-start space-x-3 p-4 rounded-xl border-2 cursor-pointer transition-all shadow-sm hover:shadow-md ${data.design.addOns.liveDesignSession ? 'border-accent bg-accent/5' : 'border-gray-200 bg-white hover:border-accent/50'}`}>
+                <input type="checkbox" name="liveDesignSession" checked={data.design.addOns.liveDesignSession} onChange={handleAddOnChange} className="mt-1 h-5 w-5 text-accent rounded border-gray-300 focus:ring-accent" />
+                <div className="flex-grow">
+                    <span className="font-bold text-gray-800">Live Designer Session එකක් අවශ්‍යද?</span>
+                    <p className="text-sm text-gray-600 mt-1">
+                        Connect with a professional designer in real-time to perfect your print layout. <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full ml-1">Online</span>
+                    </p>
+                </div>
+                <div className="text-right">
+                    <span className="block font-bold text-accent">+ රු. {PRICING.LIVE_DESIGN_SESSION}</span>
+                </div>
+            </label>
+        </div>
+      )}
+
+      {/* Gift Only: Packing Video */}
+      {data.serviceType === 'gift' && (
+        <div className="border-t pt-6 mt-6">
+            <h3 className="text-lg font-semibold mb-2 flex items-center text-pink-600">
+                <span className="mr-2">🎥</span> Gift Unboxing/Packing Video
+            </h3>
+            <label className={`flex items-start space-x-3 p-4 rounded-xl border-2 cursor-pointer transition-all shadow-sm hover:shadow-md ${data.design.addOns.giftPackingVideo ? 'border-pink-500 bg-pink-50' : 'border-gray-200 bg-white hover:border-pink-300'}`}>
+                <input type="checkbox" name="giftPackingVideo" checked={data.design.addOns.giftPackingVideo} onChange={handleAddOnChange} className="mt-1 h-5 w-5 text-pink-500 rounded border-gray-300 focus:ring-pink-500" />
+                <div className="flex-grow">
+                    <span className="font-bold text-gray-800">තෑග්ග අසුරන වීඩියෝවක් අවශ්‍යද?</span>
+                    <p className="text-sm text-gray-600 mt-1">
+                        ඔබේ තෑග්ග පාර්සල් කරන ආකාරය වීඩියෝ කර ඔබට එවන්නෙමු. (Sent via WhatsApp)
+                    </p>
+                </div>
+                <div className="text-right">
+                    <span className="block font-bold text-pink-500">+ රු. {PRICING.GIFT_PACKING_VIDEO}</span>
+                </div>
+            </label>
+        </div>
+      )}
+
     </div>
   );
 };

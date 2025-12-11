@@ -44,6 +44,7 @@ export const initialLetterData: LetterData = {
       handwrittenStyle: false,
       sticker: false,
       liveDesignSession: false,
+      giftPackingVideo: false,
     },
   },
 };
@@ -53,6 +54,7 @@ export const PRICING = {
   HANDWRITTEN_STYLE: 20,
   STICKER: 20,
   LIVE_DESIGN_SESSION: 500,
+  GIFT_PACKING_VIDEO: 300,
   PRINTING: {
     'Banner': 1500,
     'Business Cards': 2500,

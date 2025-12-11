@@ -12,6 +12,7 @@ import LivePreview from '../form/LivePreview';
 import PriceCalculator from '../form/PriceCalculator';
 import Header from '../Header';
 import Footer from '../Footer';
+import { initialLetterData } from '../../constants';
 
 interface CreateLetterPageProps {
   letterData: LetterData;
@@ -27,7 +28,16 @@ const CreateLetterPage: React.FC<CreateLetterPageProps> = ({ letterData, onDataC
   const prevStep = () => setStep((prev) => Math.max(prev - 1, 1));
 
   const handleServiceChange = (type: ServiceType) => {
-    onDataChange({ ...letterData, serviceType: type });
+    // Reset add-ons when changing service to ensure service-specific features
+    // (like Live Design for Printing or Packing Video for Gifts) don't persist.
+    onDataChange({ 
+        ...letterData, 
+        serviceType: type,
+        design: {
+            ...letterData.design,
+            addOns: { ...initialLetterData.design.addOns }
+        }
+    });
     setStep(1); // Reset step when changing service
   };
 

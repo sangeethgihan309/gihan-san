@@ -12,7 +12,8 @@ const LivePreview: React.FC<Props> = ({ letterData }) => {
   const [designerStatus, setDesignerStatus] = useState('Connecting...');
 
   useEffect(() => {
-    if (design.addOns.liveDesignSession) {
+    // Only show live designer overlay if it is printing service and enabled
+    if (serviceType === 'printing' && design.addOns.liveDesignSession) {
         setShowLiveDesigner(true);
         setTimeout(() => setDesignerStatus('Waiting for available designer...'), 1000);
         setTimeout(() => setDesignerStatus('Connected to Kasun (Graphic Designer)'), 3500);
@@ -20,7 +21,7 @@ const LivePreview: React.FC<Props> = ({ letterData }) => {
         setShowLiveDesigner(false);
         setDesignerStatus('Connecting...');
     }
-  }, [design.addOns.liveDesignSession]);
+  }, [design.addOns.liveDesignSession, serviceType]);
 
   const getTemplateBg = () => {
     switch(design.template) {
@@ -107,6 +108,11 @@ const LivePreview: React.FC<Props> = ({ letterData }) => {
                      <p className="text-gray-500 text-sm">{gift.wrapping} Wrapping</p>
                      {gift.note && <p className="mt-2 italic text-gray-600 font-serif">"{gift.note}"</p>}
                  </div>
+                 {design.addOns.giftPackingVideo && (
+                     <div className="absolute top-2 right-2 bg-pink-600 text-white text-xs px-2 py-1 rounded-full shadow animate-pulse">
+                         🎥 Video Requested
+                     </div>
+                 )}
              </div>
         )}
 

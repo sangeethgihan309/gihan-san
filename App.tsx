@@ -1,10 +1,9 @@
-
 import React, { useState } from 'react';
 import HomePage from './components/pages/HomePage';
 import CreateLetterPage from './components/pages/CreateLetterPage';
 import ReviewPage from './components/pages/ReviewPage';
 import SuccessPage from './components/pages/SuccessPage';
-import { LetterData } from './types';
+import { LetterData, ServiceType } from './types';
 import { initialLetterData } from './constants';
 
 export type Page = 'home' | 'create' | 'review' | 'success';
@@ -16,6 +15,15 @@ const App: React.FC = () => {
   const navigateTo = (page: Page) => {
     setCurrentPage(page);
     window.scrollTo(0, 0);
+  };
+  
+  const handleStart = (type?: ServiceType) => {
+      if (type) {
+          setLetterData({ ...letterData, serviceType: type });
+      } else {
+          setLetterData(initialLetterData);
+      }
+      navigateTo('create');
   };
   
   const handleLetterDataChange = (data: LetterData) => {
@@ -30,7 +38,7 @@ const App: React.FC = () => {
   const renderPage = () => {
     switch (currentPage) {
       case 'home':
-        return <HomePage onStart={() => navigateTo('create')} />;
+        return <HomePage onStart={handleStart} />;
       case 'create':
         return (
           <CreateLetterPage
@@ -56,7 +64,7 @@ const App: React.FC = () => {
             />
         );
       default:
-        return <HomePage onStart={() => navigateTo('create')} />;
+        return <HomePage onStart={handleStart} />;
     }
   };
 

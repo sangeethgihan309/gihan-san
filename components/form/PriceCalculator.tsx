@@ -33,8 +33,14 @@ const PriceCalculator: React.FC<Props> = ({ data }) => {
         if (fine.physicalReceipt) total += PRICING.PHYSICAL_RECEIPT_FEE;
     }
 
-    if (addOns.liveDesignSession && serviceType !== 'fine') {
+    // Live Design is only for Printing
+    if (addOns.liveDesignSession && serviceType === 'printing') {
         total += PRICING.LIVE_DESIGN_SESSION;
+    }
+
+    // Packing Video is only for Gifts
+    if (addOns.giftPackingVideo && serviceType === 'gift') {
+        total += PRICING.GIFT_PACKING_VIDEO;
     }
 
     return total;
@@ -116,10 +122,17 @@ const PriceCalculator: React.FC<Props> = ({ data }) => {
           </div>
         )}
         
-        {addOns.liveDesignSession && serviceType !== 'fine' && (
+        {addOns.liveDesignSession && serviceType === 'printing' && (
              <div className="flex justify-between text-accent font-medium">
                 <span>✨ Live Designer</span>
                 <span>රු. {PRICING.LIVE_DESIGN_SESSION.toFixed(2)}</span>
+            </div>
+        )}
+
+        {addOns.giftPackingVideo && serviceType === 'gift' && (
+             <div className="flex justify-between text-pink-500 font-medium">
+                <span>🎥 Packing Video</span>
+                <span>රු. {PRICING.GIFT_PACKING_VIDEO.toFixed(2)}</span>
             </div>
         )}
 

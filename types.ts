@@ -10,6 +10,7 @@ export interface AddOns {
   handwrittenStyle: boolean;
   sticker: boolean;
   liveDesignSession: boolean;
+  giftPackingVideo: boolean;
 }
 
 export interface PrintingOptions {

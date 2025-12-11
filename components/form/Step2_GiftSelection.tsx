@@ -50,7 +50,7 @@ const Step2GiftSelection: React.FC<Props> = ({ data, setData }) => {
 
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          පුද්ගලික සටහනක් එක් කරන්න (Gift Card)
+          පුද්ගලික සටහනක් එක් කරන්න (Gift Card Free)
         </label>
         <textarea
           rows={3}
